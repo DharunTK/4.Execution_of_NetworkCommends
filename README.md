@@ -25,8 +25,47 @@ This commands includes
 <BR>
 • Other IP Commands e.g. show ip route etc.
 <BR>
+## PROGRAM 
 
+```
+client :
+import socket
+
+s = socket.socket()
+s.connect(("localhost", 8000))
+
+while True:
+    ip = input("Enter the website you want to ping: ")
+    s.send(ip.encode())
+    print(s.recv(1024).decode())
+
+server:
+import socket
+from pythonping import ping
+
+s = socket.socket()
+s.bind(("localhost", 8000))
+s.listen(5)
+
+print("Server started...")
+
+c, addr = s.accept()
+print("Connected to", addr)
+
+while True:
+    hostname = c.recv(1024).decode()
+
+    if not hostname:
+        break
+
+    try:
+        result = ping(hostname, verbose=False)
+        c.send(str(result).encode())
+    except Exception:
+        c.send("Not Found".encode())
+```
 ## Output
+<img width="1712" height="916" alt="Screenshot 2026-05-20 142006" src="https://github.com/user-attachments/assets/277187ef-f856-478b-86e6-64fb48fc4920" />
 
 ## Result
 Thus Execution of Network commands Performed 
